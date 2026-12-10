@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CredoLens</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --verified-bg: #dcfce7;
+      --verified-text: #166534;
+      --verified-border: #86efac;
+      --disputed-bg: #fee2e2;
+      --disputed-text: #991b1b;
+      --disputed-border: #fca5a5;
+      --neutral-bg: #fef3c7;
+      --neutral-text: #92400e;
+      --neutral-border: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .timestamp {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      margin-bottom: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .loading-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .verdict-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+    }
+
+    .badge-verified {
+      background: var(--verified-bg);
+      color: var(--verified-text);
+      border-color: var(--verified-border);
+    }
+
+    .badge-disputed {
+      background: var(--disputed-bg);
+      color: var(--disputed-text);
+      border-color: var(--disputed-border);
+    }
+
+    .badge-neutral {
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+      border-color: var(--neutral-border);
+    }
+
+    .confidence {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .claim-quote {
+      margin: 0;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .summary-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+
+    .sources-list li {
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .sources-list a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sources-list a:hover {
+      text-decoration: underline;
+    }
+
+    .json-pre {
+      margin: 0;
+      padding: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .error-card {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .error-title {
+      margin: 0 0 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .error-message {
+      margin: 0;
+      font-size: 13px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <h1>CredoLens</h1>
+    </div>
+    <span id="timestamp" class="timestamp"></span>
+  </header>
+
+  <section id="idle-view" class="card empty-state">
+    <strong>No claim selected yet</strong>
+    Highlight text on any webpage, right-click, and choose
+    <em>"Verify with CredoLens"</em>.
+  </section>
+
+  <section id="loading-view" class="card hidden">
+    <div class="loading-row">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Checking highlighted claim...</span>
+    </div>
+    <p class="section-label">Selected Text</p>
+    <blockquote id="loading-claim" class="claim-quote"></blockquote>
+  </section>
+
+  <section id="error-view" class="card error-card hidden">
+    <p class="error-title">Verification Failed</p>
+    <p id="error-message" class="error-message"></p>
+  </section>
+
+  <main id="result-view" class="hidden">
+    <section class="card">
+      <div class="verdict-row">
+        <span id="verdict-badge" class="badge badge-neutral">Pending</span>
+        <span id="confidence-label" class="confidence hidden"></span>
+      </div>
+      <p class="section-label">Claim</p>
+      <blockquote id="result-claim" class="claim-quote"></blockquote>
+    </section>
+
+    <section id="summary-card" class="card hidden">
+      <p class="section-label">Summary</p>
+      <p id="summary-text" class="summary-text"></p>
+    </section>
+
+    <section id="sources-card" class="card hidden">
+      <p class="section-label">Sources</p>
+      <ul id="sources-list" class="sources-list"></ul>
+    </section>
+
+    <section class="card">
+      <p class="section-label">Verdict JSON</p>
+      <pre id="json-output" class="json-pre"></pre>
+    </section>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Environment variables & secrets
+.env
+backend/.env
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local SQLite cache database
+*.db
+backend/credolens_cache.db
